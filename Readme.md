@@ -1,24 +1,45 @@
-Jenkins Pipeline has been built. 
+# Full-Stack CI/CD Application
 
-Any update done to the platform would be dockerized. 
+A full-stack application organised into frontend, backend and Nginx services, with Docker-based packaging and Jenkins CI/CD automation.
 
-And the updated docker image would be pushed to the dockerhub repository.
-________________________________________________________________________________________________________________________________________________________________
+## Architecture
 
-Development Execution Guidance:
+- frontend/ — client application
+- backend/ — server-side application
+- nginx/ — reverse-proxy configuration
+- docker-compose.yml — local multi-service orchestration
+- Dockerfile — container build definition
+- Jenkinsfile — automated CI/CD workflow
 
-If nodemon not installed already then install it using the command :
+## CI/CD workflow
 
- -  npm install -g nodemon 
+1. Source changes are pushed to GitHub.
+2. Jenkins builds the application and creates an updated Docker image.
+3. The image is pushed to the configured Docker registry.
+4. Docker Compose runs the frontend, backend and proxy services together.
 
-To Run both backend and frontend concurrently run this command in the root folder (Startup-app):
+## Local development
 
- - npm install concurrently --save-dev
+Install Nodemon globally if it is not already available:
 
-If required run this command inside the frontend folder (awt_cw/Startup-app/frontend):
+    npm install -g nodemon
 
- - npm install
+Install the root development dependencies:
 
-Finally inside the Startup-app folder run the following command to start backend and frontend concurrently:
+    npm install concurrently --save-dev
 
- - npm start
+Install frontend dependencies if required:
+
+    cd frontend
+    npm install
+
+Return to the project root and start the frontend and backend together:
+
+    npm start
+
+## Technology stack
+
+- JavaScript and Node.js
+- Docker and Docker Compose
+- Nginx
+- Jenkins
