@@ -46,7 +46,7 @@ Open http://localhost:5001. Compose supplies the internal MongoDB URL, app port 
 
 | Setting in `backend/.env.example` | Purpose |
 |---|---|
-| `MONGO_URI` | MongoDB connection string. Compose sets its service URL automatically. |
+| `MONGO_URI` | MongoDB connection string. Compose sets its service URL and keeps MongoDB on the internal network. |
 | `JWT_SECRET` | Secret used to sign authentication tokens. Generate a fresh value. |
 | `PORT` | Express port. Compose uses port 5001. |
 | `FRONTEND_URL` | Browser origin used by the backend. Compose sets it for local use. |
@@ -55,4 +55,4 @@ Stop containers with `docker compose down`. The named MongoDB volume preserves l
 
 ## Scope
 
-This is coursework for local development. Before running on a shared host, review MongoDB exposure, TLS and the Jenkins deployment downtime.
+This is coursework for local development. Before running on a shared host, review dependency audit findings, TLS and the Jenkins deployment downtime.
