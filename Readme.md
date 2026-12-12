@@ -1,45 +1,56 @@
-# Full-Stack CI/CD Application
+# Microservices Web App
 
-A full-stack application organised into frontend, backend and Nginx services, with Docker-based packaging and Jenkins CI/CD automation.
+A React and Express coursework app with MongoDB persistence, a Docker Compose setup and Jenkins deployment automation.
 
 ## Architecture
 
-- frontend/ — client application
-- backend/ — server-side application
-- nginx/ — reverse-proxy configuration
-- docker-compose.yml — local multi-service orchestration
-- Dockerfile — container build definition
-- Jenkinsfile — automated CI/CD workflow
+```mermaid
+flowchart LR
+    Browser[Browser] -->|Compose app on port 5001| Express
+    Browser -.->|Optional proxy| Nginx
+    Nginx -.->|Serve static frontend| Frontend
+    Nginx -.->|Proxy API requests| Express
+    subgraph App[Compose app container]
+        Frontend[React build]
+        Express[Node.js and Express API]
+        Express -->|Serve static assets| Frontend
+    end
+    Express -->|Internal Compose network| Mongo[(MongoDB)]
+```
 
-## CI/CD workflow
+The default Compose setup builds React into the application image. Express serves the frontend and API on the same port. The repository also includes an Nginx configuration for a separate proxy deployment. Nginx is outside the default Compose configuration. If you use that configuration, check the upstream address and whether your Express routes need the `/api` prefix preserved.
 
-1. Source changes are pushed to GitHub.
-2. Jenkins builds the application and creates an updated Docker image.
-3. The image is pushed to the configured Docker registry.
-4. Docker Compose runs the frontend, backend and proxy services together.
+## Jenkins pipeline
 
-## Local development
+| Stage | Action |
+|---|---|
+| Build Docker Image | Builds the image defined in Docker Compose. |
+| Push to Docker Hub | Uses Jenkins credentials to sign in and push the configured image tag. |
+| Deploy Updated App | Stops the Compose stack, pulls the image and starts the stack again on the Jenkins target. |
 
-Install Nodemon globally if it is not already available:
+## Run locally
 
-    npm install -g nodemon
+Install Docker with the Compose plugin. Copy the example environment file, set a fresh JWT secret and start the stack.
 
-Install the root development dependencies:
+```bash
+cp backend/.env.example backend/.env
+# Set JWT_SECRET in backend/.env, for example with a value from openssl rand -hex 32.
+docker compose up --build -d
+docker compose ps
+curl -fsS http://localhost:5001/api/health
+```
 
-    npm install concurrently --save-dev
+Open http://localhost:5001. Compose supplies the internal MongoDB URL, app port and frontend origin. The backend environment file supplies the JWT secret at runtime, and `.dockerignore` keeps environment files out of the image.
 
-Install frontend dependencies if required:
+| Setting in `backend/.env.example` | Purpose |
+|---|---|
+| `MONGO_URI` | MongoDB connection string. Compose sets its service URL automatically. |
+| `JWT_SECRET` | Secret used to sign authentication tokens. Generate a fresh value. |
+| `PORT` | Express port. Compose uses port 5001. |
+| `FRONTEND_URL` | Browser origin used by the backend. Compose sets it for local use. |
 
-    cd frontend
-    npm install
+Stop containers with `docker compose down`. The named MongoDB volume preserves local records.
 
-Return to the project root and start the frontend and backend together:
+## Scope
 
-    npm start
-
-## Technology stack
-
-- JavaScript and Node.js
-- Docker and Docker Compose
-- Nginx
-- Jenkins
+This is coursework for local development. Before running on a shared host, review MongoDB exposure, TLS and the Jenkins deployment downtime.

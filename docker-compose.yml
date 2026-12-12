@@ -8,6 +8,7 @@ services:
       - "5001:5001"
     volumes:
       - ./backend/uploads:/app/backend/uploads
+    env_file: backend/.env
     environment:
       - PORT=5001
       - MONGO_URI=mongodb://mongo:27017/startup-app-1
