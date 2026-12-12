@@ -28,6 +28,8 @@ The default Compose setup builds React into the application image. Express serve
 | Push to Docker Hub | Uses Jenkins credentials to sign in and push the configured image tag. |
 | Deploy Updated App | Stops the Compose stack, pulls the image and starts the stack again on the Jenkins target. |
 
+Configure the Jenkins agent with the Docker Compose plugin, a provisioned `backend/.env` in the workspace, and `DOCKER_REGISTRY_CREDS` set to the Jenkins credential ID for Docker Hub. The pipeline runs from the checkout root.
+
 ## Run locally
 
 Install Docker with the Compose plugin. Copy the example environment file, set a fresh JWT secret and start the stack.

@@ -10,9 +10,7 @@ pipeline {
 
     stage('Build Docker Image') {
       steps {
-        dir('Startup-app') {
-          sh 'docker-compose build'
-        }
+        sh 'docker compose build'
       }
     }
 
@@ -29,13 +27,11 @@ pipeline {
 
     stage('Deploy Updated App') {
       steps {
-        dir('Startup-app') {
-          sh '''
-            docker-compose down
-            docker-compose pull
-            docker-compose up -d
-          '''
-        }
+        sh '''
+          docker compose down
+          docker compose pull
+          docker compose up -d
+        '''
       }
     }
   }
